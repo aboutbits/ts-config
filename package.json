@@ -34,7 +34,7 @@
   },
   "engines": {
     "npm": ">=11",
-    "node": "^26"
+    "node": ">=26"
   },
   "scripts": {
     "postversion": "git push && git push --tags"
