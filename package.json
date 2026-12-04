@@ -37,6 +37,7 @@
     "node": ">=26"
   },
   "scripts": {
+    "typecheck": "tsc -p test/base && tsc -p test/react",
     "postversion": "git push && git push --tags"
   },
   "peerDependencies": {
