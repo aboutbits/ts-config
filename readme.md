@@ -33,6 +33,30 @@ npm i -D @aboutbits/ts-config
 }
 ```
 
+### Requirements
+
+The presets target ESM-only projects on Node.js 26 that are built with a bundler (tsdown, Vite, Next.js, …) and need TypeScript 6 or newer:
+
+- `module: esnext` with `moduleResolution: bundler`
+- `target: es2025`, and the React preset adds the DOM to the `lib`
+- `verbatimModuleSyntax`, so type-only imports must use `import type`
+- `useDefineForClassFields` is on by default with this target: a class field without an initializer is set to `undefined` after `super()` and overwrites a value the base class constructor set. Mark such fields with `declare`.
+
+TypeScript 6 no longer includes `@types/*` packages automatically. In a Node.js project, install `@types/node` and add it to the `types` field:
+
+```sh
+npm i -D @types/node@^26
+```
+
+```json
+{
+  "extends": "@aboutbits/ts-config",
+  "compilerOptions": {
+    "types": ["node"]
+  }
+}
+```
+
 ## Build & Publish
 
 To build and publish the package, visit the GitHub Actions page of the repository.
