@@ -38,7 +38,7 @@ npm i -D @aboutbits/ts-config
 The presets target ESM-only projects on Node.js 26 that are built with a bundler (tsdown, Vite, Next.js, …) and need TypeScript 6 or newer:
 
 - `module: esnext` with `moduleResolution: bundler`
-- `target: es2025` (the React preset limits the `lib` to `es2020` and the DOM)
+- `target: es2025`, and the React preset adds the DOM to the `lib`
 - `verbatimModuleSyntax`, so type-only imports must use `import type`
 - `useDefineForClassFields` is on by default with this target: a class field without an initializer is set to `undefined` after `super()` and overwrites a value the base class constructor set. Mark such fields with `declare`.
 
